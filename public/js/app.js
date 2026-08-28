@@ -75,17 +75,79 @@ async function loadDashboardData() {
   try {
     const headers = { 'Authorization': `Bearer ${AUTH_TOKEN}` };
 
-    // Carregar dados de clientes
+    // Carregar dashboard
+    const dashRes = await fetch('/api/dashboard', { headers });
+    const dashData = await dashRes.json();
+
+    if (dashData.ok) {
+      const r = dashData.resumo;
+      document.getElementById('dashClientesAtivos').textContent = r.clientes_ativos;
+      document.getElementById('dashContasPagar').textContent = `${r.contas_pagar_pendentes} contas`;
+      document.getElementById('dashContasPagarValor').textContent = `R$ ${formatNumber(r.contas_pagar_valor)}`;
+      document.getElementById('dashContasReceber').textContent = `${r.contas_receber_pendentes} contas`;
+      document.getElementById('dashContasReceberValor').textContent = `R$ ${formatNumber(r.contas_receber_valor)}`;
+      document.getElementById('dashTarefas').textContent = r.tarefas_pendentes;
+      document.getElementById('dashTickets').textContent = r.tickets_abertos;
+      document.getElementById('dashDocs').textContent = r.documentos_pendentes;
+      document.getElementById('dashObrigacoes').textContent = r.obrigacoes_proximas;
+
+      const alertas = r.tarefas_atrasadas + r.contas_vencidas;
+      document.getElementById('dashAlertas').textContent = alertas;
+    }
+
+    // Carregar próximos vencimentos
+    const upcomingRes = await fetch('/api/dashboard/upcoming?limit=5', { headers });
+    const upcomingData = await upcomingRes.json();
+
+    if (upcomingData.ok) {
+      updateUpcomingList(upcomingData.upcoming);
+    }
+
+    // Carregar clientes
     const companiesRes = await fetch('/api/companies', { headers });
     const companiesData = await companiesRes.json();
 
     if (companiesData.ok) {
-      document.getElementById('totalClients').textContent = companiesData.total || 0;
       updateClientsTable(companiesData.companies);
     }
   } catch (err) {
     console.error('Erro ao carregar dados:', err);
   }
+}
+
+function updateUpcomingList(upcoming) {
+  const list = document.getElementById('upcomingList');
+
+  if (!upcoming || upcoming.length === 0) {
+    list.innerHTML = '<p class="text-center text-muted">Nenhum vencimento próximo</p>';
+    return;
+  }
+
+  list.innerHTML = upcoming.map(item => {
+    const date = new Date(item.vencimento);
+    const isOverdue = new Date() > date;
+    const badgeClass = isOverdue ? 'badge-danger' : (getDaysUntil(date) <= 7 ? 'badge-warning' : 'badge-success');
+    const tipo = item.tipo === 'conta_pagar' ? 'Conta a Pagar' : 'Obrigação';
+
+    return `
+      <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+        <div>
+          <p class="mb-0"><strong>${item.titulo}</strong></p>
+          <small class="text-muted">${tipo}</small>
+        </div>
+        <div class="text-end">
+          ${item.valor ? `<p class="mb-0"><strong>R$ ${formatNumber(item.valor)}</strong></p>` : ''}
+          <small><span class="badge ${badgeClass}">${formatDate(item.vencimento)}</span></small>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function getDaysUntil(date) {
+  const today = new Date();
+  const diff = date - today;
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
 
 function updateClientsTable(companies) {
@@ -218,6 +280,14 @@ function formatCurrency(value) {
   }).format(value);
 }
 
+function formatNumber(value) {
+  return new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(value || 0);
+}
+
 function formatDate(dateString) {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(dateString));
+  const date = new Date(dateString + 'T00:00:00');
+  return new Intl.DateTimeFormat('pt-BR').format(date);
 }

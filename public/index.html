@@ -68,10 +68,28 @@
         <div id="dashboardSection" class="section-content">
           <h2 class="mb-4"><i class="fas fa-chart-line"></i> Dashboard</h2>
           <div class="row mb-4">
-            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Clientes Ativos</h6><h3 id="totalClients">0</h3></div></div></div>
-            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Contas a Pagar</h6><h3 id="totalPayable">R$ 0</h3></div></div></div>
-            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Contas a Receber</h6><h3 id="totalReceivable">R$ 0</h3></div></div></div>
-            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Docs Pendentes</h6><h3 id="totalDocs">0</h3></div></div></div>
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Clientes Ativos</h6><h3 id="dashClientesAtivos">-</h3></div></div></div>
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Contas a Pagar</h6><p id="dashContasPagar" class="mb-0">-</p><small id="dashContasPagarValor" class="text-muted">-</small></div></div></div>
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Contas a Receber</h6><p id="dashContasReceber" class="mb-0">-</p><small id="dashContasReceberValor" class="text-muted">-</small></div></div></div>
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Alertas</h6><p id="dashAlertas" class="mb-0" style="color: #e74c3c; font-weight: bold;">-</p><small class="text-muted">tarefas/contas atrasadas</small></div></div></div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Tarefas Pendentes</h6><h3 id="dashTarefas">-</h3></div></div></div>
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Tickets Abertos</h6><h3 id="dashTickets">-</h3></div></div></div>
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Docs Pendentes</h6><h3 id="dashDocs">-</h3></div></div></div>
+            <div class="col-md-3"><div class="card"><div class="card-body"><h6 class="card-title text-muted">Obrigações Próximas</h6><h3 id="dashObrigacoes">-</h3></div></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header bg-light">
+              <h6 class="mb-0"><i class="fas fa-hourglass-end"></i> Próximos Vencimentos</h6>
+            </div>
+            <div class="card-body">
+              <div id="upcomingList">
+                <p class="text-center text-muted">Carregando...</p>
+              </div>
+            </div>
           </div>
         </div>
 
