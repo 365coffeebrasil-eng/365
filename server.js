@@ -10,6 +10,10 @@ const { db, dbAsync } = require('./src/db');
 // Importar rotas
 const authRoutes = require('./src/routes/auth');
 const companiesRoutes = require('./src/routes/companies');
+const financialRoutes = require('./src/routes/financial');
+const tasksRoutes = require('./src/routes/tasks');
+const ticketsRoutes = require('./src/routes/tickets');
+const dashboardRoutes = require('./src/routes/dashboard');
 
 // Middleware
 const { authMiddleware } = require('./src/middleware/auth');
@@ -34,6 +38,18 @@ app.use('/api/auth', authRoutes);
 
 // Clientes
 app.use('/api/companies', companiesRoutes);
+
+// Financeiro
+app.use('/api/financial', financialRoutes);
+
+// Tarefas
+app.use('/api/tasks', tasksRoutes);
+
+// Atendimento
+app.use('/api/tickets', ticketsRoutes);
+
+// Dashboard
+app.use('/api/dashboard', dashboardRoutes);
 
 // ═══════════════════════════════════════════════════════════════
 // STATUS ENDPOINT
