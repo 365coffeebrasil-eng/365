@@ -14,6 +14,8 @@ const financialRoutes = require('./src/routes/financial');
 const tasksRoutes = require('./src/routes/tasks');
 const ticketsRoutes = require('./src/routes/tickets');
 const dashboardRoutes = require('./src/routes/dashboard');
+const documentsRoutes = require('./src/routes/documents');
+const obligationsRoutes = require('./src/routes/obligations');
 
 // Middleware
 const { authMiddleware } = require('./src/middleware/auth');
@@ -50,6 +52,12 @@ app.use('/api/tickets', ticketsRoutes);
 
 // Dashboard
 app.use('/api/dashboard', dashboardRoutes);
+
+// Documentos
+app.use('/api/documents', documentsRoutes);
+
+// Obrigações
+app.use('/api/obligations', obligationsRoutes);
 
 // ═══════════════════════════════════════════════════════════════
 // STATUS ENDPOINT
